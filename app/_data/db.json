@@ -1,0 +1,43 @@
+{
+  "contacts": [
+    {
+      "id": "09d4",
+      "name": "Reena",
+      "email": "borwalreena+2345@gmail.com",
+      "userId": 1
+    },
+    {
+      "id": "9dd5",
+      "name": "Kashish Borwal",
+      "email": "kashish@gmail.com",
+      "userId": 2
+    },
+    {
+      "id": "c67d",
+      "name": "John",
+      "email": "john@gmail.com",
+      "userId": 1
+    },
+    {
+      "id": "97c2",
+      "name": "Jack",
+      "email": "jack@gmail.com",
+      "userId": 2
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "user1",
+      "email": "user1@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "2",
+      "name": "user2",
+      "email": "user2@gmail.com",
+      "password": "123456"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
