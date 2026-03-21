@@ -8,10 +8,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ Correct DB path
+//  Correct DB path
 const DB_FILE = path.join(__dirname, "_data", "db.json");
 
-// 🔹 Helper functions
+//  Helper functions
 const readData = () => {
   const data = fs.readFileSync(DB_FILE);
   return JSON.parse(data);
@@ -21,9 +21,8 @@ const writeData = (data) => {
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
 };
 
-// ==============================
-// ✅ GET ALL CONTACTS (with filter)
-// ==============================
+
+//  GET ALL CONTACTS (with filter)
 app.get("/contacts", (req, res) => {
   const data = readData();
 
@@ -39,9 +38,8 @@ app.get("/contacts", (req, res) => {
   res.json(contacts);
 });
 
-// ==============================
-// ✅ GET SINGLE CONTACT
-// ==============================
+
+// GET SINGLE CONTACT
 app.get("/contacts/:id", (req, res) => {
   const data = readData();
 
@@ -56,9 +54,8 @@ app.get("/contacts/:id", (req, res) => {
   res.json(contact);
 });
 
-// ==============================
-// ✅ CREATE CONTACT
-// ==============================
+
+//  CREATE CONTACT
 app.post("/contacts", (req, res) => {
   const data = readData();
 
@@ -73,9 +70,8 @@ app.post("/contacts", (req, res) => {
   res.status(201).json(newContact);
 });
 
-// ==============================
-// ✅ UPDATE CONTACT
-// ==============================
+
+// UPDATE CONTACT
 app.patch("/contacts/:id", (req, res) => {
   const data = readData();
 
@@ -97,9 +93,8 @@ app.patch("/contacts/:id", (req, res) => {
   res.json(data.contacts[index]);
 });
 
-// ==============================
-// ✅ DELETE CONTACT
-// ==============================
+
+// DELETE CONTACT
 app.delete("/contacts/:id", (req, res) => {
   const data = readData();
 
@@ -113,16 +108,14 @@ app.delete("/contacts/:id", (req, res) => {
   res.json({ message: "Deleted successfully" });
 });
 
-// ==============================
-// ✅ ROOT TEST
-// ==============================
+
+//  ROOT TEST
 app.get("/", (req, res) => {
   res.send("Backend is running 🚀");
 });
 
-// ==============================
-// ✅ START SERVER
-// ==============================
+
+//  START SERVER
 const PORT = process.env.PORT || 3001;
 
 app.listen(PORT, () => {
