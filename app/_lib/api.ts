@@ -2,66 +2,113 @@ const API_URL =
   process.env.NEXT_PUBLIC_API_URL ||
   "https://contact-backend-production-176d.up.railway.app";
 
+
 // GET CONTACTS
 export const getContacts = async (userId?: number) => {
   if (!userId) return [];
 
-  const res = await fetch(
-    `${API_URL}/contacts?userId=${userId}`,
-    { cache: "no-store" }
-  );
+  try {
+    const res = await fetch(
+      `${API_URL}/contacts?userId=${userId}`,
+      { cache: "no-store" }
+    );
 
-  if (!res.ok) {
-    throw new Error("Failed to fetch contacts");
+    if (!res.ok) {
+      console.error("Failed to fetch contacts");
+      return [];
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error("API ERROR (getContacts):", error);
+    return [];
   }
-
-  return res.json();
 };
+
 
 // GET SINGLE CONTACT
 export const getContactById = async (id: string) => {
-  const res = await fetch(`${API_URL}/contacts/${id}`, {
-    cache: "no-store",
-  });
+  try {
+    const res = await fetch(`${API_URL}/contacts/${id}`, {
+      cache: "no-store",
+    });
 
-  if (!res.ok) {
-    throw new Error("Failed to fetch contact");
+    if (!res.ok) {
+      console.error("Failed to fetch contact");
+      return null;
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error("API ERROR (getContactById):", error);
+    return null;
   }
-
-  return res.json();
 };
+
 
 // CREATE CONTACT
 export const createContact = async (contact: any) => {
-  const res = await fetch(`${API_URL}/contacts`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(contact),
-  });
+  try {
+    const res = await fetch(`${API_URL}/contacts`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(contact),
+    });
 
-  return res.json();
+    if (!res.ok) {
+      console.error("Failed to create contact");
+      return null;
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error("API ERROR (createContact):", error);
+    return null;
+  }
 };
+
 
 // UPDATE CONTACT
 export const updateContact = async (id: string, contact: any) => {
-  const res = await fetch(`${API_URL}/contacts/${id}`, {
-    method: "PATCH",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(contact),
-  });
+  try {
+    const res = await fetch(`${API_URL}/contacts/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(contact),
+    });
 
-  return res.json();
+    if (!res.ok) {
+      console.error("Failed to update contact");
+      return null;
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error("API ERROR (updateContact):", error);
+    return null;
+  }
 };
+
 
 // DELETE CONTACT
 export const deleteContact = async (id: string) => {
-  const res = await fetch(`${API_URL}/contacts/${id}`, {
-    method: "DELETE",
-  });
+  try {
+    const res = await fetch(`${API_URL}/contacts/${id}`, {
+      method: "DELETE",
+    });
 
-  return res.json();
+    if (!res.ok) {
+      console.error("Failed to delete contact");
+      return null;
+    }
+
+    return await res.json();
+  } catch (error) {
+    console.error("API ERROR (deleteContact):", error);
+    return null;
+  }
 };
