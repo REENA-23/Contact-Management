@@ -1,6 +1,6 @@
 import ContactList from "../_components/ContactList";
 import { getSession } from "../_lib/session";
-import { getContacts } from "../api/contact";
+import { getContacts } from "../_lib/api";
 
 const ContactPage = async () => {
   const user = await getSession();

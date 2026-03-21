@@ -1,6 +1,6 @@
 import ContactForm from "@/app/_components/ContactForm";
 import { updateContactAction } from "@/app/actions/contact";
-import { getContactById } from "@/app/api/contact";
+import { getContactById } from "@/app/_lib/api";
 
 const EditContactPage = async ({
   params,

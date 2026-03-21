@@ -1,7 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createContact, deleteContact, updateContact } from "../api/contact";
+import {
+  createContact,
+  deleteContact,
+  updateContact
+} from "../_lib/api";
 import { getSession } from "../_lib/session";
 import { ContactType } from "../_types/contact";
 
