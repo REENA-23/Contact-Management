@@ -15,10 +15,21 @@ export const createContactAction = async (
 ) => {
   const user = await getSession();
 
+  // ✅ Safety check
+  if (!user || !user.id) {
+    return { error: "User not authenticated" };
+  }
+
+  const userId = Number(user.id);
+
+  if (isNaN(userId)) {
+    return { error: "Invalid user session" };
+  }
+
   const newContact: ContactType = {
     name: formData.get("name") as string,
     email: formData.get("email") as string,
-    userId: Number(user?.id),
+    userId,
   };
 
   try {
@@ -38,10 +49,21 @@ export const updateContactAction = async (
   const id = formData.get("id") as string;
   const user = await getSession();
 
+  // Safety check
+  if (!user || !user.id) {
+    return { error: "User not authenticated" };
+  }
+
+  const userId = Number(user.id);
+
+  if (isNaN(userId)) {
+    return { error: "Invalid user session" };
+  }
+
   const updatedContact: ContactType = {
     name: formData.get("name") as string,
     email: formData.get("email") as string,
-    userId: Number(user?.id),   // ⭐ IMPORTANT
+    userId,
   };
 
   try {
@@ -58,7 +80,7 @@ export const deleteContactAction = async (
   prevState: any,
   formData: FormData
 ) => {
-  const id = formData.get("id") as string; // FIX
+  const id = formData.get("id") as string;
 
   try {
     await deleteContact(id);
