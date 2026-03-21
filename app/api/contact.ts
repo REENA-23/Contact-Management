@@ -17,7 +17,7 @@ const readData = () => {
   return JSON.parse(data);
 };
 
-const writeData = (data) => {
+const writeData = (data: any) => {
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
 };
 
