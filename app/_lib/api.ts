@@ -1,4 +1,6 @@
-const API_URL = "https://contact-backend-production-176d.up.railway.app";
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://contact-backend-production-176d.up.railway.app";
 
 // GET CONTACTS
 export const getContacts = async (userId?: number) => {
