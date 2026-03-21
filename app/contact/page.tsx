@@ -4,7 +4,9 @@ import { getContacts } from "../_lib/api";
 
 const ContactPage = async () => {
   const user = await getSession();
-  if (!user) {
+
+  // Handle no user
+  if (!user || !user.id) {
     return (
       <div>
         Please{" "}
@@ -15,8 +17,24 @@ const ContactPage = async () => {
       </div>
     );
   }
-  const contacts = await getContacts(Number(user.id));
 
+  // SAFE conversion
+  const userId = Number(user.id);
+
+  if (isNaN(userId)) {
+    return <div>Invalid user session. Please login again.</div>;
+  }
+
+  let contacts = [];
+
+  try {
+    contacts = await getContacts(userId);
+  } catch (error) {
+    console.error("Error loading contacts:", error);
+    contacts = [];
+  }
+
+  //  Handle empty
   if (!contacts || contacts.length === 0) {
     return (
       <div>
@@ -28,6 +46,7 @@ const ContactPage = async () => {
       </div>
     );
   }
+
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
@@ -39,6 +58,7 @@ const ContactPage = async () => {
           Add Contact
         </a>
       </div>
+
       <ContactList contacts={contacts} />
     </div>
   );
