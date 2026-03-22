@@ -17,18 +17,18 @@ export const loginAction = async (formData: FormData) => {
     });
 
     if (!res.ok) {
-      throw new Error("Failed to fetch user");
+      return { error: "Server error. Try again." };
     }
 
     const data = await res.json();
     const user = data[0];
 
     if (!user) {
-      throw new Error("User not found");
+      return { error: "User not found" };
     }
 
     if (user.password !== password) {
-      throw new Error("Invalid credentials");
+      return { error: "Invalid credentials" };
     }
 
     await setSession(user);
@@ -36,7 +36,7 @@ export const loginAction = async (formData: FormData) => {
     redirect("/contact");
   } catch (error) {
     console.error("Login error:", error);
-    throw new Error("Login failed");
+    return { error: "Login failed. Please try again." };
   }
 };
 
